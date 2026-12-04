@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+body {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  scroll-behavior: smooth;
+}
+h1 { font-size: 2.5em; color: #ff2e63; margin-bottom: 5px; }
+h2 { font-size: 1.6em; color: #ff6b81; margin: 5px 0; }
+h3 { font-size: 1.1em; color: #333; margin-bottom: 20px; }
+
+button {
+  padding: 14px 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 12px;
+  background: #ff2e63;
+  color: white;
+  cursor: pointer;
+  margin: 20px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 10;
+  position: relative;
+}
+button:active { transform: scale(0.95); }
+
+/* VIDEO */
+.video-box {
+  background: white;
+  padding: 10px;
+  border-radius: 20px;
+  margin: 20px auto;
+  max-width: 650px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+video { width: 100%; border-radius: 15px; }
+
+/* KUE + LILIN */
+#kueBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40vh;
+  margin-top: 30px;
+}
+.kue {
+  width: 300px;
+  height: 160px;
+  background: #ffb3ba;
+  margin: 40px auto;
+  border-radius: 0 0 30px 30px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: 0.5s;
+}
+.kue::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 300px;
+  height: 50px;
+  background: #ffdfba;
+  border-radius: 30px;
+}
+.lilin {
+  width: 20px;
+  height: 70px;
+  background: #fff;
+  position: absolute;
+  top: -55px;
+  left: 140px;
+  border-radius: 8px;
+  z-index: 5;
+}
+.api {
+  width: 30px;
+  height: 45px;
+  background: radial-gradient(circle, #ffeb3b, #ff5722);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  top: -90px;
+  left: 135px;
+  animation: goyang 0.4s infinite alternate;
+  filter: drop-shadow(0 0 15px #ffeb3b);
+  z-index: 6;
+}
+@keyframes goyang {
+  from { transform: scale(1) rotate(-8deg); }
+  to { transform: scale(1.15) rotate(8deg); }
+}
+.padamat { opacity: 0; transform: scale(0); transition: 0.5s; }
+
+/* TEKS JALAN - 20 DETIK */
+.marquee {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #ff2e63;
+  margin: 20px 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: jalan 20s linear forwards;
+}
+@keyframes jalan {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-100%); }
+}
+
+/* BALON + HIASAN */
+.balon {
+  position: fixed;
+  bottom: -100px;
+  width: 50px;
+  height: 70px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: terbang 6s ease-in forwards;
+  z-index: 1;
+}
+.balon::after {
+  content: '';
+  position: absolute;
+  bottom: -25px;
+  left: 24px;
+  width: 2px;
+  height: 25px;
+  background: #555;
+}
+@keyframes terbang {
+ 0% { transform: translateY(0); opacity: 1; }
+ 100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* BENDERA */
+.bendera {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: repeating-linear-gradient(45deg, #ff2e63, #ff2e63 20px, #ffd166 20px, #ffd166 40px);
+  display: none;
+  z-index: 2;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: red;
+  top: -10px;
+  animation: jatuh 4s linear forwards;
+  z-index: 1;
+}
+@keyframes jatuh {
+  to { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="bendera" id="bendera"></div>
+
+<h1>For NAZRIL😊</h1>
+<h2>🎉happy Birthday 🎉</h2>
+<h3>Semoga panjang umur & sehat selalu</h3>
+
+<!-- VIDEO AUTOPLAY -->
+<div class="video-box">
+    <video autoplay muted loop playsinline id="video">
+        <source src="fajar.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- KUE + LILIN -->
+<div id="kueBox">
+  <div class="kue">
+    <div class="lilin"></div>
+    <div class="api" id="api"></div>
+  </div>
+</div>
+
+<!-- TOMBOL -->
+<button onclick="tiupLilin()">Tiup Lilin</button>
+
+<!-- TEKS DOA JALAN -->
+<div id="ucapan" class="hidden">
+  <div class="marquee"><span>🎉 HOREEE..😊,Barakallah fii umrik zrill! Semoga panjang umur, sehat selalu, dan semua doa terkabul, Amin.🤲🎉</span></div>
+</div>
+
+<script>
+let video = document.getElementById('video');
+let suaraUdahNyala = false;
+
+// KLIK LAYAR = SUARA NYALA
+document.body.addEventListener('click', function(){
+    if(!suaraUdahNyala){
+        video.muted = false;
+        video.play();
+        suaraUdahNyala = true;
+    }
+});
+
+function tiupLilin(){
+  document.getElementById('api').classList.add('padamat');
+  
+  setTimeout(() => {
+    document.getElementById('kueBox').classList.add('hidden');
+    document.getElementById('ucapan').classList.remove('hidden');
+    munculinHiasan();
+  }, 500);
+
+  setTimeout(() => {
+    document.getElementById('ucapan').scrollIntoView({ behavior: 'smooth' });
+  }, 1000);
+}
+
+function munculinHiasan(){
+  document.getElementById('bendera').style.display = 'block';
+  const warna = ['#ff2e63','#ffd166','#06d6a0','#118ab2','#ef476f'];
+  for(let i=0; i<10; i++){
+    let balon = document.createElement('div');
+    balon.className = 'balon';
+    balon.style.left = Math.random() * 100 + '%';
+    balon.style.background = warna[Math.floor(Math.random()*warna.length)];
+    balon.style.animationDelay = i * 0.2 + 's';
+    document.body.appendChild(balon);
+  }
+  for(let i=0; i<60; i++){
+    let confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.background = warna[Math.floor(Math.random()*warna.length)];
+    confetti.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(confetti);
+  }
+}
+</script>
+
+</body>
+</html>
